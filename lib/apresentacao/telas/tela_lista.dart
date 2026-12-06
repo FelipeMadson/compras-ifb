@@ -241,7 +241,8 @@ class _BarraDePesquisaEFiltros extends StatelessWidget {
                 ),
                 suffixIcon: termoBusca.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.close, size: 16),
+                        tooltip: 'Limpar busca',
+                        icon: const Icon(Icons.close),
                         onPressed: () => aoMudarBusca(''),
                       )
                     : null,
@@ -255,7 +256,7 @@ class _BarraDePesquisaEFiltros extends StatelessWidget {
           const SizedBox(height: 10),
           // Chips de categorias horizontais
           SizedBox(
-            height: 32,
+            height: 48,
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
@@ -307,7 +308,20 @@ class _ChipCategoria extends StatelessWidget {
     final cores = Theme.of(context).colorScheme;
     final corAcento = cor ?? cores.primary;
 
-    return Padding(
+    // Área de toque de 48 dp (altura) mantendo o visual compacto do chip.
+    return Semantics(
+      button: true,
+      selected: selecionado,
+      label: '$rotulo, $quantidade ${quantidade == 1 ? 'item' : 'itens'}',
+      onTap: aoClicar,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: aoClicar,
+        child: SizedBox(
+          height: 48,
+          child: Center(
+            child: Padding(
       padding: const EdgeInsets.only(right: 6),
       child: Material(
         color: selecionado
@@ -364,6 +378,10 @@ class _ChipCategoria extends StatelessWidget {
                   ),
                 ],
               ],
+            ),
+          ),
+        ),
+      ),
             ),
           ),
         ),
