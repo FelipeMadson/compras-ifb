@@ -148,7 +148,7 @@ Para gerar o APK universal:
 ```powershell
 flutter build apk --release
 ```
-> Nota: o projeto usa a chave de debug para assinar o build `release` (`android/app/build.gradle`), portanto o APK gerado é *debug-signed*.
+> Nota: o projeto usa a chave de debug para assinar o build `release` (`android/app/build.gradle.kts`), portanto o APK gerado é *debug-signed*.
 
 O artefato compilado é produzido em:
 `build/app/outputs/flutter-apk/app-release.apk`
@@ -181,3 +181,9 @@ O pacote instalável compilado para Android está disponível na seção de lan�
 * **Tags de release:** geradas pelo workflow no formato `v<versão do pubspec.yaml>-build.<número da execução>`.
 * **Identificador do Aplicativo (Application ID):** `br.edu.ifb.felipemadison.compras`
 * **Versão base:** 1.0.0 (ver `pubspec.yaml`; o número de build aparece na tag da release)
+
+---
+
+## 7. Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
