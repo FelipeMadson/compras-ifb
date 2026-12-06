@@ -48,22 +48,30 @@ jobs:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
 
+      - name: Ler versão do pubspec.yaml
+        id: versao
+        run: |
+          VERSAO=$(grep -m1 '^version:' pubspec.yaml | sed 's/^version:[[:space:]]*//' | cut -d'+' -f1 | tr -d '[:space:]')
+          echo "versao=${VERSAO}" >> "$GITHUB_OUTPUT"
+
       - name: Publicar Release Oficial no GitHub
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/heads/main')
         with:
-          tag_name: v1.0.0
-          name: Release v1.0.0 — Lista de Compras IFB (APK Oficial)
+          tag_name: v${{ steps.versao.outputs.versao }}-build.${{ github.run_number }}
+          name: v${{ steps.versao.outputs.versao }} (build ${{ github.run_number }}) — Lista de Compras IFB (APK assinado com chave de debug)
           body: |
             ## Lista de Compras IFB — Avaliação 1 (DPDMV 2026/2)
             
+            > **Atenção:** este APK é assinado com a **chave de debug** do Android (não há keystore de produção). Serve para avaliação e testes; não é adequado para publicação em loja.
+
             Artefato de compilação oficial para a Avaliação 1 da disciplina de Desenvolvimento para Dispositivos Móveis 2026/2 no IFB Campus Brasília.
             
             ### Especificações da Versão:
             - **Autor:** Felipe Madison da Silva Veloso (Matrícula: 69815)
             - **Docente:** Prof. Me. Cláudio Ulhoa
             - **Application ID:** `br.edu.ifb.felipemadison.compras`
-            - **Versão:** 1.0.0 (Build 1)
+            - **Versão:** ${{ steps.versao.outputs.versao }} (build ${{ github.run_number }})
             - **Padrão de Compilação:** APK Universal (compatível com arm64-v8a, armeabi-v7a e x86_64)
             - **Documentação Web / GitHub Pages:** https://felipemadson.github.io/compras-ifb/
             
