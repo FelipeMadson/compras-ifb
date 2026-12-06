@@ -29,7 +29,15 @@ class _CartaoItemState extends ConsumerState<CartaoItem> {
     final corCategoria = Identidade.corDaCategoria(item.categoria);
     final iconeCategoria = Identidade.iconeDaCategoria(item.categoria);
 
-    return Dismissible(
+    return Semantics(
+      // Alternativa acessível ao swipe: ação personalizada de leitor de tela.
+      customSemanticsActions: {
+        const CustomSemanticsAction(label: 'Excluir item'): () {
+          HapticFeedback.mediumImpact();
+          notifier.excluir(item);
+        },
+      },
+      child: Dismissible(
       key: ValueKey(item.id),
       direction: DismissDirection.endToStart,
       background: Container(
@@ -226,6 +234,7 @@ class _CartaoItemState extends ConsumerState<CartaoItem> {
             ),
           ),
         ),
+      ),
       ),
     );
   }
