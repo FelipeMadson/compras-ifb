@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,15 @@ class _CartaoItemState extends ConsumerState<CartaoItem> {
     final corCategoria = Identidade.corDaCategoria(item.categoria);
     final iconeCategoria = Identidade.iconeDaCategoria(item.categoria);
 
-    return Dismissible(
+    return Semantics(
+      // Alternativa acessível ao swipe: ação personalizada de leitor de tela.
+      customSemanticsActions: {
+        const CustomSemanticsAction(label: 'Excluir item'): () {
+          HapticFeedback.mediumImpact();
+          notifier.excluir(item);
+        },
+      },
+      child: Dismissible(
       key: ValueKey(item.id),
       direction: DismissDirection.endToStart,
       background: Container(
@@ -226,6 +235,7 @@ class _CartaoItemState extends ConsumerState<CartaoItem> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

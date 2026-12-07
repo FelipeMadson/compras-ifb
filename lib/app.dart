@@ -23,7 +23,7 @@ class AppCompras extends ConsumerWidget {
         surfaceContainerLow: const Color(0xFF121622),
         surfaceContainerHighest: const Color(0xFF1A1F30),
         outlineVariant: const Color(0xFF22283A),
-        outline: const Color(0xFF6B7280),
+        outline: const Color(0xFF9CA3AF),
         primary: const Color(0xFF10B981),
         onPrimary: const Color(0xFF000000),
       ),
@@ -122,7 +122,7 @@ class AppCompras extends ConsumerWidget {
         surfaceContainerLow: const Color(0xFFFFFFFF),
         surfaceContainerHighest: const Color(0xFFF1F5F9),
         outlineVariant: const Color(0xFFE2E8F0),
-        outline: const Color(0xFF94A3B8),
+        outline: const Color(0xFF64748B),
         primary: const Color(0xFF059669),
       ),
       appBarTheme: const AppBarTheme(

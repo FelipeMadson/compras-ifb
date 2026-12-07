@@ -88,7 +88,9 @@ A estrutura arquitetural do sistema foi desenhada para isolar estritamente as re
 * **Acessibilidade e Responsividade:**
   * Adaptação a telas pequenas, tablets e desktops através de `LayoutBuilder` com pontos de quebra em 600 dp (2 colunas) e 840 dp (3 colunas).
   * Dimensionamento vertical de cartões com `MediaQuery.textScalerOf(context)` para impedir corte de conteúdo com fontes ampliadas no SO.
-  * Acessibilidade auditiva com `Semantics(liveRegion: true)` na faixa offline e rótulos semânticos (`semanticLabel`) nos ícones de estado de rede.
+  * Acessibilidade para leitores de tela: `Semantics(liveRegion: true)` na faixa offline, rótulos semânticos (`semanticLabel`) no ícone de sincronização, ação personalizada "Excluir item" nos cartões (alternativa ao gesto de arrastar), tooltips nos botões de quantidade e de limpar busca e semântica de botão selecionável nos chips de categoria.
+  * Alvos de toque de 48 dp nos botões de quantidade (− e +) e nos chips de filtro; cor de texto secundário (`outline`) ajustada para razão de contraste mínima de 4,5:1 sobre as superfícies principais.
+  * Limitação: o suporte à acessibilidade não foi validado com TalkBack em dispositivo nem com auditoria automatizada; trata-se de melhorias de código ainda sem verificação manual.
   * Interceptação de saída acidental em formulários com alterações pendentes via widget `PopScope`.
 
 ---
@@ -146,6 +148,8 @@ Para gerar o APK universal:
 ```powershell
 flutter build apk --release
 ```
+> Nota: o projeto usa a chave de debug para assinar o build `release` (`android/app/build.gradle.kts`), portanto o APK gerado é *debug-signed*.
+
 O artefato compilado é produzido em:
 `build/app/outputs/flutter-apk/app-release.apk`
 
@@ -173,5 +177,13 @@ adb shell am start -W -a android.intent.action.VIEW -d "compras://app/item/1" br
 O pacote instalável compilado para Android está disponível na seção de lançamentos oficiais do repositório:
 
 * **[Download direto do APK (Releases)](https://github.com/FelipeMadson/compras-ifb/releases/latest)**
+* **Assinatura:** o APK publicado é assinado com a **chave de debug** do Android (não há keystore de produção configurada). Serve para avaliação e testes em dispositivo; não é adequado para distribuição em loja. O Android pode pedir autorização para instalar de fontes desconhecidas.
+* **Tags de release:** geradas pelo workflow no formato `v<versão do pubspec.yaml>-build.<número da execução>`.
 * **Identificador do Aplicativo (Application ID):** `br.edu.ifb.felipemadison.compras`
-* **Versão:** 1.0.0 (Build 1)
+* **Versão base:** 1.0.0 (ver `pubspec.yaml`; o número de build aparece na tag da release)
+
+---
+
+## 7. Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).

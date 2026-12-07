@@ -332,31 +332,34 @@ class _FormularioItemState extends ConsumerState<FormularioItem> {
                                 ),
                               ),
                               // Botão Diminuir
-                              Material(
-                                color: cores.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(10),
-                                child: InkWell(
+                              Tooltip(
+                                message: 'Diminuir quantidade',
+                                child: Material(
+                                  color: cores.surfaceContainerHighest,
                                   borderRadius: BorderRadius.circular(10),
-                                  onTap: _quantidade > quantidadeMinima
-                                      ? () => _mudarQuantidade(-1)
-                                      : null,
-                                  child: Container(
-                                    width: 38,
-                                    height: 38,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(
-                                        color: cores.outlineVariant
-                                            .withValues(alpha: 0.6),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(10),
+                                    onTap: _quantidade > quantidadeMinima
+                                        ? () => _mudarQuantidade(-1)
+                                        : null,
+                                    child: Container(
+                                      width: 48,
+                                      height: 48,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: cores.outlineVariant
+                                              .withValues(alpha: 0.6),
+                                        ),
                                       ),
-                                    ),
-                                    child: Icon(
-                                      Icons.remove,
-                                      size: 18,
-                                      color: _quantidade > quantidadeMinima
-                                          ? cores.onSurface
-                                          : cores.outline.withValues(alpha: 0.4),
+                                      child: Icon(
+                                        Icons.remove,
+                                        size: 18,
+                                        color: _quantidade > quantidadeMinima
+                                            ? cores.onSurface
+                                            : cores.outline.withValues(alpha: 0.4),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -374,31 +377,34 @@ class _FormularioItemState extends ConsumerState<FormularioItem> {
                                 ),
                               ),
                               // Botão Aumentar
-                              Material(
-                                color: cores.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(10),
-                                child: InkWell(
+                              Tooltip(
+                                message: 'Aumentar quantidade',
+                                child: Material(
+                                  color: cores.surfaceContainerHighest,
                                   borderRadius: BorderRadius.circular(10),
-                                  onTap: _quantidade < quantidadeMaxima
-                                      ? () => _mudarQuantidade(1)
-                                      : null,
-                                  child: Container(
-                                    width: 38,
-                                    height: 38,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(
-                                        color: cores.outlineVariant
-                                            .withValues(alpha: 0.6),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(10),
+                                    onTap: _quantidade < quantidadeMaxima
+                                        ? () => _mudarQuantidade(1)
+                                        : null,
+                                    child: Container(
+                                      width: 48,
+                                      height: 48,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: cores.outlineVariant
+                                              .withValues(alpha: 0.6),
+                                        ),
                                       ),
-                                    ),
-                                    child: Icon(
-                                      Icons.add,
-                                      size: 18,
-                                      color: _quantidade < quantidadeMaxima
-                                          ? cores.onSurface
-                                          : cores.outline.withValues(alpha: 0.4),
+                                      child: Icon(
+                                        Icons.add,
+                                        size: 18,
+                                        color: _quantidade < quantidadeMaxima
+                                            ? cores.onSurface
+                                            : cores.outline.withValues(alpha: 0.4),
+                                      ),
                                     ),
                                   ),
                                 ),
